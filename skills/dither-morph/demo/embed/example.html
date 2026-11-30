@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dither-morph demo</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #141414; }
+  main { max-width: 66ch; margin: 0 auto; padding: 48px 16px; }
+  dither-morph { height: 70vh; }
+</style>
+</head>
+<body>
+<main>
+  <h1>dither-morph demo</h1>
+  <p>This is an ordinary page with the object placed in it. Copy the two marked lines into your own page.
+     Open this file through a web server (a page opened straight from disk cannot load the data file).</p>
+</main>
+
+<!-- 1. once per page, anywhere -->
+<script src="dither-morph.js"></script>
+
+<!-- 2. where the object should appear; size it with CSS like an image -->
+<dither-morph src="demo.dm" background="transparent"></dither-morph>
+
+<main>
+  <p>Text carries on below it.</p>
+</main>
+</body>
+</html>
