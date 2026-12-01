@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge reveal</title>
+<style>
+  body { margin: 0; background: #05070a; color: #e8edf2; font: 16px/1.6 system-ui, sans-serif; }
+  .copy { max-width: 64ch; margin: 0 auto; padding: 80px 20px; }
+  /* A tall scroll track with the <forge-reveal> pinned inside it drives the reveal from page scroll */
+  .reveal-track { height: 320vh; position: relative; }
+  forge-reveal { position: sticky; top: 0; height: 100vh; }
+</style>
+</head>
+<body>
+<section class="copy">
+  <h1>Forge reveal</h1>
+  <p>Scroll down to forge the 3D model into view. Move the cursor across the surface to probe its internal wireframe, or drag to turn it. Open through a local web server so the browser can load <code>demo.fr</code>.</p>
+</section>
+
+<script src="forge-reveal.js"></script>
+<section class="reveal-track">
+  <forge-reveal src="demo.fr" drive="scroll"></forge-reveal>
+</section>
+
+<section class="copy">
+  <p>Page content continues naturally after the reveal completes.</p>
+</section>
+</body>
+</html>

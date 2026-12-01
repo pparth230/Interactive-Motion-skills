@@ -9,6 +9,7 @@ what to ask the user first, the one command to run, how to check the result, and
 | skill | use it when the user wants |
 |---|---|
 | `skills/dither-morph` | a 3D model as halftone or dithered dots, dots that react to the cursor, or one model morphing into another |
+| `skills/forge-reveal` | a scroll-driven or interactive 3D reveal, wireframe-to-solid scan, glowing ember/spark/CAD-trace build-up, or cursor X-ray cutaway |
 
 Adding a skill: give it its own folder under `skills/` with a `SKILL.md` (name and description at the top), keep
 it free of anything tied to one agent or one machine, and add a row here and in `README.md`.

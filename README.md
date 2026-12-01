@@ -14,8 +14,11 @@ others. Nothing here is tied to one model.
 | skill | what it makes |
 |---|---|
 | [**dither-morph**](skills/dither-morph) | A 3D model drawn as halftone dots. The dots push apart under the cursor, and one model rearranges itself into the next. |
+| [**forge-reveal**](skills/forge-reveal) | A 3D model forged into view as you scroll — across a glowing wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective studio floor, with a live cursor section-plane cutaway. |
 
 ![A marble bust made of halftone dots rearranges itself into an old computer, then a robot arm](skills/dither-morph/demo/preview.gif)
+
+![A heavy tracked excavator materializes across a glowing orange wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective dark studio floor](skills/forge-reveal/demo/preview.gif)
 
 More are on the way. Each skill is a folder of its own and works without the others.
 

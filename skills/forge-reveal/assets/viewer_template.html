@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; background: var(--page-bg, #05070a); overscroll-behavior-y: none; }
+  #track { height: var(--scroll-height, 360vh); position: relative; }
+  forge-reveal { position: sticky; top: 0; height: 100vh; }
+</style>
+</head>
+<body>
+<!-- Standalone page: the models and the viewer are both inside this one file.
+     Scroll the page to drive the reveal, move the cursor to probe the wireframe, drag to turn.
+     To put this inside an existing site without an iframe, use the _embed folder beside it. -->
+<div id="track"><forge-reveal page><script type="application/json">__PAYLOAD__</script></forge-reveal></div>
+<script>
+__JS__
+</script>
+</body>
+</html>
