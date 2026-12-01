@@ -1,0 +1,39 @@
+{
+  "config": {
+    "fluid": "ferro",
+    "palette": "aurum",
+    "numerals": "auto",
+    "frost": 0.5,
+    "blur": 1.0,
+    "radius": 38.0
+  },
+  "cards": [
+    {
+      "label": "Corporate Spend",
+      "badge": "•• 4829",
+      "value": "$42,300",
+      "sublabel": "Monthly Burn",
+      "rightValue": "68%",
+      "rightSublabel": "Used",
+      "meter": 0.68,
+      "meterLabel": "Cycle utilization",
+      "rows": [
+        {
+          "label": "Cloud GPU",
+          "value": "$24,900"
+        },
+        {
+          "label": "AI Inference",
+          "value": "$17,400"
+        }
+      ],
+      "bottomLabel": "Available",
+      "bottomValue": "$19,700",
+      "bottomRightLabel": "Oct",
+      "bottomRightValue": "01",
+      "palette": "aurum",
+      "fluid": "ferro",
+      "numerals": "dot"
+    }
+  ]
+}

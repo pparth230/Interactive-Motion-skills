@@ -1,0 +1,48 @@
+{
+  "config": {
+    "fluid": "wave",
+    "palette": "cypher",
+    "numerals": "auto",
+    "frost": 0.5,
+    "blur": 1.0,
+    "radius": 38.0
+  },
+  "cards": [
+    {
+      "label": "Treasury Yield",
+      "badge": "+4.85% APY",
+      "value": "$184,620",
+      "sublabel": "Auto-Sweep Vault",
+      "rightValue": "+18%",
+      "rightSublabel": "YTD",
+      "sparkline": [
+        112,
+        118,
+        115,
+        129,
+        138,
+        146,
+        161,
+        173,
+        185
+      ],
+      "rows": [
+        {
+          "label": "US T-Bills",
+          "value": "68%"
+        },
+        {
+          "label": "Instant Liquidity",
+          "value": "32%"
+        }
+      ],
+      "bottomLabel": "Next Dividend",
+      "bottomValue": "+$1,420",
+      "bottomRightLabel": "Aug",
+      "bottomRightValue": "31",
+      "palette": "cypher",
+      "fluid": "wave",
+      "numerals": "dot"
+    }
+  ]
+}
