@@ -443,23 +443,41 @@ def build_wireframe(V, F, N, lag, max_edges, rng):
     ib = rep_idx[cand_v[pick]]
     ef = cand_f[pick]
     ew = np.clip(0.32 + 0.68 * cand_w[pick], 0.25, 1.0)
-    ernd = rng.integers(0, 256, size=len(pick), dtype=np.uint8)
-    elag = np.clip(np.round(0.5 * (lag[ia] + lag[ib]) * 255), 0, 255).astype(np.uint8)
+    elag_f = 0.5 * (lag[ia] + lag[ib])
 
-    n_seg = len(pick)
+    # Subdivide long CAD edges (> 0.085 units) so vertex-shader frontier falloff stays tightly localized
+    p0_raw, p1_raw = V[ia], V[ib]
+    seg_lens = np.linalg.norm(p1_raw - p0_raw, axis=1)
+    n_sub = np.clip(np.ceil(seg_lens / 0.085).astype(np.int32), 1, 24)
+
+    rep_p0 = np.repeat(p0_raw, n_sub, axis=0)
+    rep_d = np.repeat(p1_raw - p0_raw, n_sub, axis=0)
+    rep_n = np.repeat(n_sub, n_sub)
+    # Local step index 0 .. n_sub-1 within each subdivided edge
+    starts = np.repeat(np.cumsum(n_sub) - n_sub, n_sub)
+    k_step = np.arange(len(rep_n)) - starts
+    t0 = (k_step / rep_n)[:, None]
+    t1 = ((k_step + 1) / rep_n)[:, None]
+
+    sub_a = rep_p0 + rep_d * t0
+    sub_b = rep_p0 + rep_d * t1
+    sub_nrm = np.repeat(fn[ef], n_sub, axis=0)
+    sub_w = np.clip(np.round(np.repeat(ew, n_sub) * 255), 1, 255).astype(np.uint8)
+    sub_lag = np.clip(np.round(np.repeat(elag_f, n_sub) * 255), 0, 255).astype(np.uint8)
+    sub_rnd = rng.integers(0, 256, size=len(rep_n), dtype=np.uint8)
+
+    n_seg = len(rep_n)
     out = np.zeros(n_seg * 2, dtype=[("p", "<i2", 3), ("n", "i1", 3), ("w", "u1"), ("lag", "u1"), ("rnd", "u1")])
-    out["p"][0::2] = np.clip(np.round((V[ia] / 2.0) * 32767), -32767, 32767)
-    out["p"][1::2] = np.clip(np.round((V[ib] / 2.0) * 32767), -32767, 32767)
-    nrm = fn[ef]
-    out["n"][0::2] = np.clip(np.round(nrm * 127), -127, 127)
-    out["n"][1::2] = np.clip(np.round(nrm * 127), -127, 127)
-    w_u8 = np.clip(np.round(ew * 255), 1, 255).astype(np.uint8)
-    out["w"][0::2] = w_u8
-    out["w"][1::2] = w_u8
-    out["lag"][0::2] = elag
-    out["lag"][1::2] = elag
-    out["rnd"][0::2] = ernd
-    out["rnd"][1::2] = ernd
+    out["p"][0::2] = np.clip(np.round((sub_a / 2.0) * 32767), -32767, 32767)
+    out["p"][1::2] = np.clip(np.round((sub_b / 2.0) * 32767), -32767, 32767)
+    out["n"][0::2] = np.clip(np.round(sub_nrm * 127), -127, 127)
+    out["n"][1::2] = np.clip(np.round(sub_nrm * 127), -127, 127)
+    out["w"][0::2] = sub_w
+    out["w"][1::2] = sub_w
+    out["lag"][0::2] = sub_lag
+    out["lag"][1::2] = sub_lag
+    out["rnd"][0::2] = sub_rnd
+    out["rnd"][1::2] = sub_rnd
     return out.tobytes(), n_seg
 
 
