@@ -4,7 +4,7 @@ Part of [Interactive motion skills](../../README.md).
 
 Turn any 3D model into an interactive halftone for the web.
 
-![A marble bust made of halftone dots rearranges itself into an old computer, then a robot arm](demo/preview.gif)
+<img src="demo/preview.gif" width="480" alt="A marble bust made of halftone dots rearranges itself into an old computer, then a robot arm">
 
 - The model is drawn as a grid of round dots. **Dot size is the light and shade**, like a printed halftone.
 - Move the cursor over it and the dots **push apart**.

@@ -4,7 +4,7 @@ Part of [Interactive motion skills](../../README.md).
 
 Forge any 3D model into view on the web — driven by scroll, alive under the cursor.
 
-![A heavy tracked excavator materializes across a glowing orange wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective dark studio floor](demo/preview.gif)
+<img src="demo/preview.gif" width="480" alt="A heavy tracked excavator materializes across a glowing orange wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective dark studio floor">
 
 - **Scroll the page** to sweep a molten wireframe, spark, and 90-degree CAD-trace frontier across the 3D object as it solidifies into ambient-occluded studio clay.
 - **Move the cursor** over the model to sweep a live **3D section plane** — everything before the plane stays solid clay, while everything after it reveals glowing orangish internal wireframe geometry reflected in the studio floor.
