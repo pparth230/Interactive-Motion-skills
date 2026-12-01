@@ -8,12 +8,15 @@ import json
 import shutil
 from pathlib import Path
 
-from demo_data import FINTECH_KIT, HERO_CARD
+from demo_data import DEMO_KIT, HERO_CARD
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / "assets"
 
 PALETTE_BG = {
+    "teal": "#051113",
+    "sapphire": "#050c16",
+    "bronze": "#0e0a09",
     "fintech": "#051113",
     "cypher": "#050c16",
     "aurum": "#0e0a09",
@@ -217,8 +220,8 @@ def build_example_embed_html(js_name: str, json_name: str, cards: list, custom_h
 def main():
     ap = argparse.ArgumentParser(description="Build a standalone fluid-glass HTML page and drop-in web component bundle.")
     ap.add_argument("inputs", nargs="*", help="optional .json, .csv, or .html files")
-    ap.add_argument("--demo", action="store_true", help="build the 3-card Fintech Glass Kit (Scheduled Payments, Treasury Yield, Corporate Spend)")
-    ap.add_argument("--single", action="store_true", help="with --demo, build only the single Scheduled Payments hero card")
+    ap.add_argument("--demo", action="store_true", help="build the 3-card Fluid Glass demo kit")
+    ap.add_argument("--single", action="store_true", help="with --demo, build only a single hero card")
     ap.add_argument("--label", default=None, help="top-left card label")
     ap.add_argument("--badge", default=None, help="top-right frosted glass pill")
     ap.add_argument("--action", action="store_true", help="show top-right circular arrow button")
@@ -226,7 +229,7 @@ def main():
     ap.add_argument("--sublabel", default=None, help="sublabel beneath value")
     ap.add_argument("--right-value", default=None, help="upper-right metric")
     ap.add_argument("--right-sublabel", default=None, help="sublabel beneath upper-right metric")
-    ap.add_argument("--orbital", action="store_true", help="show central fintech orbital cycle ring")
+    ap.add_argument("--orbital", action="store_true", help="show central orbital cycle ring")
     ap.add_argument("--bottom-label", default=None, help="bottom-left label over fluid")
     ap.add_argument("--bottom-value", default=None, help="bottom-left metric over fluid")
     ap.add_argument("--bottom-right-label", default=None, help="bottom-right label over fluid")
@@ -237,8 +240,8 @@ def main():
     ap.add_argument("--fluid", default="silk", choices=["silk", "ink", "wave", "ferro", "caustic"],
                     help="default bottom GPU fluid simulation")
     ap.add_argument("--palette", default=None,
-                    choices=["fintech", "cypher", "aurum", "cobalt", "emerald", "amber", "amethyst", "obsidian"],
-                    help="color & frosted glass theme (defaults to card's fintech theme or 'fintech')")
+                    choices=["teal", "sapphire", "bronze", "cobalt", "emerald", "amber", "amethyst", "obsidian", "fintech", "cypher", "aurum"],
+                    help="color & frosted glass theme (defaults to card theme or 'teal')")
     ap.add_argument("--layout", default="auto", choices=["auto", "kit", "grid", "card"],
                     help="'auto'/'kit'/'grid' shows multi-card kits side-by-side; 'card' shows a single switchable card")
     ap.add_argument("--frost", type=float, default=0.50, help="top frosted data coverage 0.20..0.85")
@@ -288,10 +291,10 @@ def main():
         cards.insert(0, inline_card)
 
     if not cards and not custom_html:
-        cards = [dict(HERO_CARD)] if args.single else [dict(c) for c in FINTECH_KIT]
+        cards = [dict(HERO_CARD)] if args.single else [dict(c) for c in DEMO_KIT]
 
     palette_forced = args.palette is not None
-    effective_palette = args.palette or "fintech"
+    effective_palette = args.palette or "teal"
 
     cfg = {
         "fluid": args.fluid,
@@ -321,7 +324,7 @@ def main():
     template = (ASSETS / "viewer_template.html").read_text(encoding="utf-8")
 
     is_multi_kit = (not custom_html) and len(cards) > 1 and args.layout in ("auto", "kit", "grid")
-    title = args.title or ("Fintech Glass Kit" if is_multi_kit else (cards[0].get("label") if cards else "Fluid Glass"))
+    title = args.title or ("Fluid Glass" if is_multi_kit else (cards[0].get("label") if cards else "Fluid Glass"))
     bg_var = cfg.get("background") or PALETTE_BG.get(effective_palette, "#050b0e")
 
     if custom_html:

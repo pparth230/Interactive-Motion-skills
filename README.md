@@ -11,13 +11,32 @@ others. Nothing here is tied to one model.
 
 ## The skills
 
-| [**dither-morph**](skills/dither-morph) | [**forge-reveal**](skills/forge-reveal) |
-|---|---|
-| [<img src="skills/dither-morph/demo/preview.gif" width="340" alt="A marble bust made of halftone dots rearranges itself into an old computer, then a robot arm">](skills/dither-morph) | [<img src="skills/forge-reveal/demo/preview.gif" width="340" alt="A heavy tracked excavator materializes across a glowing orange wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective dark studio floor">](skills/forge-reveal) |
-| A 3D model drawn as halftone dots. The dots push apart under the cursor, and one model rearranges itself into the next. | A 3D model forged into view as you scroll — across a glowing wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective studio floor, with a live cursor section-plane cutaway. |
-| [**fluid-glass**](skills/fluid-glass) | |
-| [<img src="skills/fluid-glass/demo/preview.gif" width="340" alt="A 3-card smoked glass Fintech Kit showing Scheduled Payments, Treasury Yield, and Corporate Spend over swirling Silk, Wave, and Ferro GPU fluids">](skills/fluid-glass) | |
-| Refractive frosted glass card kits for fintech metrics, KPIs, or custom HTML — alive at the bottom with five switchable real-time GPU fluid simulations (`Silk`, `Ink`, `Wave`, `Ferro`, `Caustic`) sharing one lightweight WebGL2 context. | |
+<table>
+  <tr>
+    <th width="50%" align="center"><a href="skills/dither-morph">dither-morph</a></th>
+    <th width="50%" align="center"><a href="skills/forge-reveal">forge-reveal</a></th>
+  </tr>
+  <tr>
+    <td align="center"><a href="skills/dither-morph"><img src="skills/dither-morph/demo/preview.gif" width="340" alt="A marble bust made of halftone dots rearranges itself into an old computer, then a robot arm"></a></td>
+    <td align="center"><a href="skills/forge-reveal"><img src="skills/forge-reveal/demo/preview.gif" width="340" alt="A heavy tracked excavator materializes across a glowing orange wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective dark studio floor"></a></td>
+  </tr>
+  <tr>
+    <td valign="top">A 3D model drawn as halftone dots. The dots push apart under the cursor, and one model rearranges itself into the next.</td>
+    <td valign="top">A 3D model forged into view as you scroll — across a glowing wireframe, spark cloud, and 90-degree CAD trace frontier onto a reflective studio floor, with a live cursor section-plane cutaway.</td>
+  </tr>
+  <tr>
+    <th width="50%" align="center"><a href="skills/fluid-glass">fluid-glass</a></th>
+    <th width="50%" align="center"></th>
+  </tr>
+  <tr>
+    <td align="center"><a href="skills/fluid-glass"><img src="skills/fluid-glass/demo/preview.gif" width="340" alt="Three frosted optical glass cards holding live metrics, charts, and dot-matrix gauges with real-time liquid simulations swirling at the bottom under the cursor"></a></td>
+    <td align="center"></td>
+  </tr>
+  <tr>
+    <td valign="top">Frosted glass cards for any data or HTML, alive at the bottom with real-time fluid simulations that swirl and ripple under the cursor without slowing down the page.</td>
+    <td valign="top"></td>
+  </tr>
+</table>
 
 More are on the way. Each skill is a folder of its own and works without the others.
 

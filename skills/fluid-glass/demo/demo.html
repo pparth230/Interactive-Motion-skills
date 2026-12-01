@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fintech Glass Kit</title>
+<title>Fluid Glass</title>
 <style>
   html, body {
     margin: 0;
@@ -69,9 +69,9 @@
 </style>
 <div class="fg-kit-shell">
 <main class="fg-kit-stage">
-    <fluid-glass kit-card style="--fg-width:340px;--fg-height:504px"><script type="application/json">{"config": {"fluid": "silk", "palette": "fintech", "numerals": "auto", "frost": 0.5, "blur": 1.0, "radius": 38.0}, "cards": [{"label": "Scheduled Payments", "action": true, "value": "$12,480", "sublabel": "Creative Cloud", "rightValue": "08", "rightSublabel": "Aug", "orbital": true, "bottomLabel": "Cloud Storage", "bottomValue": "$8,940", "bottomRightLabel": "Sep", "bottomRightValue": "21", "palette": "fintech", "fluid": "silk", "numerals": "dot"}]}</script></fluid-glass>
-    <fluid-glass kit-card style="--fg-width:340px;--fg-height:504px"><script type="application/json">{"config": {"fluid": "wave", "palette": "cypher", "numerals": "auto", "frost": 0.5, "blur": 1.0, "radius": 38.0}, "cards": [{"label": "Treasury Yield", "badge": "+4.85% APY", "value": "$184,620", "sublabel": "Auto-Sweep Vault", "rightValue": "+18%", "rightSublabel": "YTD", "sparkline": [112, 118, 115, 129, 138, 146, 161, 173, 185], "rows": [{"label": "US T-Bills", "value": "68%"}, {"label": "Instant Liquidity", "value": "32%"}], "bottomLabel": "Next Dividend", "bottomValue": "+$1,420", "bottomRightLabel": "Aug", "bottomRightValue": "31", "palette": "cypher", "fluid": "wave", "numerals": "dot"}]}</script></fluid-glass>
-    <fluid-glass kit-card style="--fg-width:340px;--fg-height:504px"><script type="application/json">{"config": {"fluid": "ferro", "palette": "aurum", "numerals": "auto", "frost": 0.5, "blur": 1.0, "radius": 38.0}, "cards": [{"label": "Corporate Spend", "badge": "•• 4829", "value": "$42,300", "sublabel": "Monthly Burn", "rightValue": "68%", "rightSublabel": "Used", "meter": 0.68, "meterLabel": "Cycle utilization", "rows": [{"label": "Cloud GPU", "value": "$24,900"}, {"label": "AI Inference", "value": "$17,400"}], "bottomLabel": "Available", "bottomValue": "$19,700", "bottomRightLabel": "Oct", "bottomRightValue": "01", "palette": "aurum", "fluid": "ferro", "numerals": "dot"}]}</script></fluid-glass>
+    <fluid-glass kit-card style="--fg-width:340px;--fg-height:504px"><script type="application/json">{"config": {"fluid": "silk", "palette": "teal", "numerals": "auto", "frost": 0.5, "blur": 1.0, "radius": 38.0}, "cards": [{"label": "Scheduled Payments", "action": true, "value": "$12,480", "sublabel": "Creative Cloud", "rightValue": "08", "rightSublabel": "Aug", "orbital": true, "bottomLabel": "Cloud Storage", "bottomValue": "$8,940", "bottomRightLabel": "Sep", "bottomRightValue": "21", "palette": "teal", "fluid": "silk", "numerals": "dot"}]}</script></fluid-glass>
+    <fluid-glass kit-card style="--fg-width:340px;--fg-height:504px"><script type="application/json">{"config": {"fluid": "wave", "palette": "sapphire", "numerals": "auto", "frost": 0.5, "blur": 1.0, "radius": 38.0}, "cards": [{"label": "Treasury Yield", "badge": "+4.85% APY", "value": "$184,620", "sublabel": "Auto-Sweep Vault", "rightValue": "+18%", "rightSublabel": "YTD", "sparkline": [112, 118, 115, 129, 138, 146, 161, 173, 185], "rows": [{"label": "US T-Bills", "value": "68%"}, {"label": "Instant Liquidity", "value": "32%"}], "bottomLabel": "Next Dividend", "bottomValue": "+$1,420", "bottomRightLabel": "Aug", "bottomRightValue": "31", "palette": "sapphire", "fluid": "wave", "numerals": "dot"}]}</script></fluid-glass>
+    <fluid-glass kit-card style="--fg-width:340px;--fg-height:504px"><script type="application/json">{"config": {"fluid": "ferro", "palette": "bronze", "numerals": "auto", "frost": 0.5, "blur": 1.0, "radius": 38.0}, "cards": [{"label": "Compute Cluster", "badge": "US-East", "value": "42,300", "sublabel": "Active vCPUs", "rightValue": "68%", "rightSublabel": "Load", "meter": 0.68, "meterLabel": "Node utilization", "rows": [{"label": "GPU Training", "value": "24,900"}, {"label": "Edge Inference", "value": "17,400"}], "bottomLabel": "Available", "bottomValue": "19,700", "bottomRightLabel": "SLA", "bottomRightValue": "99.9%", "palette": "bronze", "fluid": "ferro", "numerals": "dot"}]}</script></fluid-glass>
 </main>
 <nav class="fg-kit-hud" id="kitHud" aria-label="Fluid simulation mode">
   <button type="button" class="active" data-kmode="mixed">Kit Mix</button>
@@ -128,7 +128,7 @@
   if (customElements.get("fluid-glass")) return;
 
   const PALETTES = {
-    fintech: {
+    teal: {
       pageBg: "#051314",
       pageGlow: "radial-gradient(ellipse 66% 62% at 32% 38%, rgba(26, 178, 164, 0.34) 0%, rgba(10, 62, 64, 0.22) 48%, #040c0d 100%)",
       glass: "#06191b",
@@ -149,7 +149,7 @@
       defaultNumerals: "dot",
       uiAccent: "#5efce6",
     },
-    cypher: {
+    sapphire: {
       pageBg: "#050c16",
       pageGlow: "radial-gradient(ellipse 68% 62% at 50% 38%, rgba(34, 118, 255, 0.30) 0%, rgba(12, 34, 78, 0.22) 50%, #040810 100%)",
       glass: "#071222",
@@ -170,7 +170,7 @@
       defaultNumerals: "dot",
       uiAccent: "#6ee2ff",
     },
-    aurum: {
+    bronze: {
       pageBg: "#0e0a09",
       pageGlow: "radial-gradient(ellipse 66% 62% at 68% 38%, rgba(232, 134, 42, 0.26) 0%, rgba(58, 28, 22, 0.20) 50%, #090606 100%)",
       glass: "#16100e",
@@ -278,6 +278,11 @@
     },
   };
 
+  // Backward-compatible aliases
+  PALETTES.fintech = PALETTES.teal;
+  PALETTES.cypher = PALETTES.sapphire;
+  PALETTES.aurum = PALETTES.bronze;
+
   const FLUID_MODES = ["silk", "ink", "wave", "ferro", "caustic"];
   const FLUID_LABELS = {
     silk: "Silk",
@@ -289,7 +294,7 @@
 
   const DEFAULTS = {
     fluid: "silk",
-    palette: "fintech",
+    palette: "teal",
     numerals: "auto",  // "auto" (dot on fintech, sans otherwise), "dot", or "sans"
     frost: 0.50,       // fraction from top covered by clean frosted data zone (0.20..0.85)
     blur: 1.0,         // progressive optical Kawase scatter strength

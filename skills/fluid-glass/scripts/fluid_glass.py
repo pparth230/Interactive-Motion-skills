@@ -1,8 +1,8 @@
-"""fluid-glass: fintech & optical frosted glass cards with real-time GPU bottom fluid simulations.
+"""fluid-glass: frosted optical glass cards & containers with real-time GPU bottom fluid simulations.
 
     python fluid_glass.py --demo --open
-    python fluid_glass.py --label "Scheduled Payments" --action --value "$12,480" --sublabel "Creative Cloud" --right-value "08" --right-sublabel "Aug" --orbital --bottom-label "Cloud Storage" --bottom-value "$8,940" --bottom-right-label "Sep" --bottom-right-value "21" --open
-    python fluid_glass.py metrics.json --layout grid --open
+    python fluid_glass.py metrics.json --open
+    python fluid_glass.py --label "Monthly Growth" --badge "Q3" --value "37%" --caption "ahead of {target}." --palette cobalt --open
 
 Needs only Python 3.9+ (zero third-party packages). Builds a standalone HTML file,
 a drop-in <fluid-glass> web component embed folder, and verification stills across
@@ -88,19 +88,12 @@ To put <fluid-glass> inside an existing web page, copy fluid-glass.js from the e
 
     <script src="fluid-glass.js"></script>
     <fluid-glass
-      label="Scheduled Payments"
-      action
-      value="$12,480"
-      sublabel="Creative Cloud"
-      right-value="08"
-      right-sublabel="Aug"
-      orbital
-      bottom-label="Cloud Storage"
-      bottom-value="$8,940"
-      bottom-right-label="Sep"
-      bottom-right-value="21"
+      label="Monthly Growth"
+      badge="Q3"
+      value="37%"
+      caption="ahead of {{target}} across all regions."
       fluid="silk"
-      palette="fintech">
+      palette="teal">
     </fluid-glass>
 
 Or wrap any custom HTML, chart, or React markup directly inside <fluid-glass>...</fluid-glass>.

@@ -19,7 +19,7 @@
   if (customElements.get("fluid-glass")) return;
 
   const PALETTES = {
-    fintech: {
+    teal: {
       pageBg: "#051314",
       pageGlow: "radial-gradient(ellipse 66% 62% at 32% 38%, rgba(26, 178, 164, 0.34) 0%, rgba(10, 62, 64, 0.22) 48%, #040c0d 100%)",
       glass: "#06191b",
@@ -40,7 +40,7 @@
       defaultNumerals: "dot",
       uiAccent: "#5efce6",
     },
-    cypher: {
+    sapphire: {
       pageBg: "#050c16",
       pageGlow: "radial-gradient(ellipse 68% 62% at 50% 38%, rgba(34, 118, 255, 0.30) 0%, rgba(12, 34, 78, 0.22) 50%, #040810 100%)",
       glass: "#071222",
@@ -61,7 +61,7 @@
       defaultNumerals: "dot",
       uiAccent: "#6ee2ff",
     },
-    aurum: {
+    bronze: {
       pageBg: "#0e0a09",
       pageGlow: "radial-gradient(ellipse 66% 62% at 68% 38%, rgba(232, 134, 42, 0.26) 0%, rgba(58, 28, 22, 0.20) 50%, #090606 100%)",
       glass: "#16100e",
@@ -169,6 +169,11 @@
     },
   };
 
+  // Backward-compatible aliases
+  PALETTES.fintech = PALETTES.teal;
+  PALETTES.cypher = PALETTES.sapphire;
+  PALETTES.aurum = PALETTES.bronze;
+
   const FLUID_MODES = ["silk", "ink", "wave", "ferro", "caustic"];
   const FLUID_LABELS = {
     silk: "Silk",
@@ -180,7 +185,7 @@
 
   const DEFAULTS = {
     fluid: "silk",
-    palette: "fintech",
+    palette: "teal",
     numerals: "auto",  // "auto" (dot on fintech, sans otherwise), "dot", or "sans"
     frost: 0.50,       // fraction from top covered by clean frosted data zone (0.20..0.85)
     blur: 1.0,         // progressive optical Kawase scatter strength

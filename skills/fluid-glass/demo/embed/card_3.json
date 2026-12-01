@@ -1,7 +1,7 @@
 {
   "config": {
     "fluid": "ferro",
-    "palette": "aurum",
+    "palette": "bronze",
     "numerals": "auto",
     "frost": 0.5,
     "blur": 1.0,
@@ -9,29 +9,29 @@
   },
   "cards": [
     {
-      "label": "Corporate Spend",
-      "badge": "•• 4829",
-      "value": "$42,300",
-      "sublabel": "Monthly Burn",
+      "label": "Compute Cluster",
+      "badge": "US-East",
+      "value": "42,300",
+      "sublabel": "Active vCPUs",
       "rightValue": "68%",
-      "rightSublabel": "Used",
+      "rightSublabel": "Load",
       "meter": 0.68,
-      "meterLabel": "Cycle utilization",
+      "meterLabel": "Node utilization",
       "rows": [
         {
-          "label": "Cloud GPU",
-          "value": "$24,900"
+          "label": "GPU Training",
+          "value": "24,900"
         },
         {
-          "label": "AI Inference",
-          "value": "$17,400"
+          "label": "Edge Inference",
+          "value": "17,400"
         }
       ],
       "bottomLabel": "Available",
-      "bottomValue": "$19,700",
-      "bottomRightLabel": "Oct",
-      "bottomRightValue": "01",
-      "palette": "aurum",
+      "bottomValue": "19,700",
+      "bottomRightLabel": "SLA",
+      "bottomRightValue": "99.9%",
+      "palette": "bronze",
       "fluid": "ferro",
       "numerals": "dot"
     }

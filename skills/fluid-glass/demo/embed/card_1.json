@@ -1,7 +1,7 @@
 {
   "config": {
     "fluid": "silk",
-    "palette": "fintech",
+    "palette": "teal",
     "numerals": "auto",
     "frost": 0.5,
     "blur": 1.0,
@@ -20,7 +20,7 @@
       "bottomValue": "$8,940",
       "bottomRightLabel": "Sep",
       "bottomRightValue": "21",
-      "palette": "fintech",
+      "palette": "teal",
       "fluid": "silk",
       "numerals": "dot"
     }

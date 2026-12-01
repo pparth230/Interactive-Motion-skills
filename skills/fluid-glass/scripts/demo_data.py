@@ -1,6 +1,6 @@
-"""Built-in Fintech Glass Card Kit for fluid-glass (--demo)."""
+"""Built-in 3-card demo kit for fluid-glass (--demo)."""
 
-SCHEDULED_CARD = {
+CARD_ONE = {
     "label": "Scheduled Payments",
     "action": True,
     "value": "$12,480",
@@ -12,12 +12,12 @@ SCHEDULED_CARD = {
     "bottomValue": "$8,940",
     "bottomRightLabel": "Sep",
     "bottomRightValue": "21",
-    "palette": "fintech",
+    "palette": "teal",
     "fluid": "silk",
     "numerals": "dot",
 }
 
-TREASURY_CARD = {
+CARD_TWO = {
     "label": "Treasury Yield",
     "badge": "+4.85% APY",
     "value": "$184,620",
@@ -33,32 +33,32 @@ TREASURY_CARD = {
     "bottomValue": "+$1,420",
     "bottomRightLabel": "Aug",
     "bottomRightValue": "31",
-    "palette": "cypher",
+    "palette": "sapphire",
     "fluid": "wave",
     "numerals": "dot",
 }
 
-SPEND_CARD = {
-    "label": "Corporate Spend",
-    "badge": "•• 4829",
-    "value": "$42,300",
-    "sublabel": "Monthly Burn",
+CARD_THREE = {
+    "label": "Compute Cluster",
+    "badge": "US-East",
+    "value": "42,300",
+    "sublabel": "Active vCPUs",
     "rightValue": "68%",
-    "rightSublabel": "Used",
+    "rightSublabel": "Load",
     "meter": 0.68,
-    "meterLabel": "Cycle utilization",
+    "meterLabel": "Node utilization",
     "rows": [
-        {"label": "Cloud GPU", "value": "$24,900"},
-        {"label": "AI Inference", "value": "$17,400"},
+        {"label": "GPU Training", "value": "24,900"},
+        {"label": "Edge Inference", "value": "17,400"},
     ],
     "bottomLabel": "Available",
-    "bottomValue": "$19,700",
-    "bottomRightLabel": "Oct",
-    "bottomRightValue": "01",
-    "palette": "aurum",
+    "bottomValue": "19,700",
+    "bottomRightLabel": "SLA",
+    "bottomRightValue": "99.9%",
+    "palette": "bronze",
     "fluid": "ferro",
     "numerals": "dot",
 }
 
-FINTECH_KIT = [SCHEDULED_CARD, TREASURY_CARD, SPEND_CARD]
-HERO_CARD = SCHEDULED_CARD
+DEMO_KIT = [CARD_ONE, CARD_TWO, CARD_THREE]
+HERO_CARD = CARD_ONE
